@@ -10,14 +10,14 @@ stages:
     outs:
     - path: data/raw/raw.csv
       hash: md5
-      md5: 8fa085bb00cd04f88fe1408c38a84c94
+      md5: ff30085bd7db417f372768ae0e461fc7
       size: 116187
   preprocess_data:
     cmd: python -m src.data_preprocessing.preprocess_data
     deps:
     - path: data/raw/raw.csv
       hash: md5
-      md5: 8fa085bb00cd04f88fe1408c38a84c94
+      md5: ff30085bd7db417f372768ae0e461fc7
       size: 116187
     - path: src/data_preprocessing/preprocess_data.py
       hash: md5
@@ -30,27 +30,27 @@ stages:
     outs:
     - path: artifacts/[features]_mean_imputer.joblib
       hash: md5
-      md5: 0cec235fc9acd85318cea60dda8ecde5
+      md5: a17716ea57d7a1d4afc9a614cc3d1020
       size: 1511
     - path: data/preprocessed/test_preprocessed.csv
       hash: md5
-      md5: a02a067ec7ce2fab190d75bf9f95ad86
-      size: 26635
+      md5: 4fca5f748b1daff0bcf7f1bb58d1ce1f
+      size: 26628
     - path: data/preprocessed/train_preprocessed.csv
       hash: md5
-      md5: e403021213d48a196f0a9298709c59a9
-      size: 105884
+      md5: f85491cc641616f0f9ae7b1839e05111
+      size: 106096
   engineer_features:
     cmd: python -m src.feature_engineering.engineer_features
     deps:
     - path: data/preprocessed/test_preprocessed.csv
       hash: md5
-      md5: a02a067ec7ce2fab190d75bf9f95ad86
-      size: 26635
+      md5: 4fca5f748b1daff0bcf7f1bb58d1ce1f
+      size: 26628
     - path: data/preprocessed/train_preprocessed.csv
       hash: md5
-      md5: e403021213d48a196f0a9298709c59a9
-      size: 105884
+      md5: f85491cc641616f0f9ae7b1839e05111
+      size: 106096
     - path: src/feature_engineering/engineer_features.py
       hash: md5
       md5: f8446b81a185b5c5d4b06fd60a3b9b9f
@@ -58,31 +58,31 @@ stages:
     outs:
     - path: artifacts/[features]_scaler.joblib
       hash: md5
-      md5: 0238ab9b23008bc91c9614ff66068ab0
+      md5: 406c78da953b423ef0036c6351077544
       size: 2135
     - path: data/processed/test_processed.csv
       hash: md5
-      md5: 54814ede74d02709cd6f93507323e27a
-      size: 67988
+      md5: 051b11d43c7c29831dcff1f156bc26b9
+      size: 68240
     - path: data/processed/train_processed.csv
       hash: md5
-      md5: 630ac292b5567de29ebf35a9bb96ec3b
-      size: 269671
+      md5: e975a4e7d2d3b588cf138052f13e84a3
+      size: 270684
   train:
     cmd: python -m src.model_training.train_model
     deps:
     - path: data/processed/train_processed.csv
       hash: md5
-      md5: 630ac292b5567de29ebf35a9bb96ec3b
-      size: 269671
+      md5: e975a4e7d2d3b588cf138052f13e84a3
+      size: 270684
     - path: src/model_training/train_model.py
       hash: md5
       md5: 16882d4d228f2794f649f09e0a9c36fc
       size: 5302
     params:
       params.yaml:
-        train.batch_size: 32
-        train.dropout_rate: 0.3
+        train.batch_size: 16
+        train.dropout_rate: 0.25
         train.epochs: 100
         train.hidden_layer_1_neurons: 64
         train.hidden_layer_2_neurons: 32
@@ -94,12 +94,12 @@ stages:
       size: 617
     - path: metrics/training.json
       hash: md5
-      md5: 749abe42d5f11aa6e08fbfebc8ff903c
-      size: 140
+      md5: 32fec86a54cc0e5b7ea8e677c6cc9757
+      size: 141
     - path: models/model.keras
       hash: md5
-      md5: 483a78bc479e5ada3535ef691f6588e2
-      size: 79540
+      md5: b36b47b5f82490c2fb81f078b8d81272
+      size: 79542
   evaluate:
     cmd: python -m src.model_evaluation.evaluate_model
     deps:
@@ -109,12 +109,12 @@ stages:
       size: 617
     - path: data/processed/test_processed.csv
       hash: md5
-      md5: 54814ede74d02709cd6f93507323e27a
-      size: 67988
+      md5: 051b11d43c7c29831dcff1f156bc26b9
+      size: 68240
     - path: models/model.keras
       hash: md5
-      md5: 483a78bc479e5ada3535ef691f6588e2
-      size: 79540
+      md5: b36b47b5f82490c2fb81f078b8d81272
+      size: 79542
     - path: src/model_evaluation/evaluate_model.py
       hash: md5
       md5: 1300021eeca5193c758efb74cfff4814
@@ -122,5 +122,5 @@ stages:
     outs:
     - path: metrics/evaluation.json
       hash: md5
-      md5: 011ab55ae5007006e256dfbc308d60b8
+      md5: e85c2a130e71cb0d3ba97902a02072ef
       size: 794
